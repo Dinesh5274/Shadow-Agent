@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Play Shadow Agent, a 2D stealth training game. Avoid guard vision cones, navigate obstacles, and access secure terminals."
+    >
+
+    <meta name="theme-color" content="#060b10">
+    <meta name="color-scheme" content="dark">
+
+    <title>G0326: Shadow Agent</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="wrap">
+
+        <!-- GAME HEADER -->
+
+        <header aria-label="Shadow Agent game header">
+
+            <div>
+                <div class="tag">
+                    STEALTH TRAINING DIVISION · G0326
+                </div>
+
+                <h1>
+                    SHADOW <span>AGENT</span>
+                </h1>
+            </div>
+
+            <div class="tag">
+                OPERATION: SILENT ACCESS
+            </div>
+
+        </header>
+
+
+        <!-- MAIN GAME LAYOUT -->
+
+        <div class="layout">
+
+            <!-- GAME SECTION -->
+
+            <section
+                class="gamebox"
+                aria-label="Game area"
+                aria-describedby="message"
+            >
+
+                <!-- GAME HUD -->
+
+                <section
+                    class="hud"
+                    aria-label="Mission statistics"
+                >
+
+                    <div class="stat">
+                        LEVEL
+                        <b id="level">01 / 03</b>
+                    </div>
+
+                    <div class="stat">
+                        TIME
+                        <b id="time">--</b>
+                    </div>
+
+                    <div class="stat">
+                        SCORE
+                        <b id="score">0000</b>
+                    </div>
+
+                    <div class="stat">
+                        TERMINALS
+                        <b id="terminals">0 / 2</b>
+                    </div>
+
+                </section>
+
+
+                <!-- GAME CANVAS -->
+
+                <canvas
+                    id="game"
+                    width="800"
+                    height="520"
+                    role="img"
+                    aria-label="Shadow Agent game canvas. Avoid enemy guards and activate both secure terminals."
+                    aria-describedby="message"
+                >
+                    Your browser does not support HTML5 Canvas.
+                    Please use a modern browser to play Shadow Agent.
+                </canvas>
+
+
+                <!-- GAME ACTIONS -->
+
+                <div
+                    class="actions"
+                    role="group"
+                    aria-label="Mission controls"
+                >
+
+                    <button
+                        id="start"
+                        type="button"
+                        aria-label="Start a new mission"
+                    >
+                        START MISSION
+                    </button>
+
+                    <button
+                        id="restart"
+                        type="button"
+                        class="secondary"
+                        aria-label="Restart the current mission"
+                    >
+                        RESTART
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- SIDEBAR -->
+
+            <aside
+                class="side"
+                aria-label="Mission information"
+            >
+
+                <!-- MISSION OBJECTIVE -->
+
+                <section
+                    class="panel objective"
+                    aria-labelledby="objective-heading"
+                >
+
+                    <h2 id="objective-heading">
+                        MISSION OBJECTIVE
+                    </h2>
+
+                    <p id="message">
+                        Reach both secure terminals without entering a guard's vision cone.
+                        Interact near a terminal with E.
+                    </p>
+
+                </section>
+
+
+                <!-- FIELD MANUAL -->
+
+                <section
+                    class="panel"
+                    aria-labelledby="manual-heading"
+                >
+
+                    <h2 id="manual-heading">
+                        FIELD MANUAL
+                    </h2>
+
+                    <p>
+                        <span class="key">WASD</span>
+                        /
+                        <span class="key">↑↓←→</span>
+                        Move
+                    </p>
+
+                    <p>
+                        <span class="key">E</span>
+                        Activate terminal
+                    </p>
+
+                    <p>
+                        <span class="key">R</span>
+                        Restart mission
+                    </p>
+
+                    <p>
+                        Stay behind walls and moving cover.
+                        Guards rotate their search beams.
+                    </p>
+
+                </section>
+
+
+                <!-- GAME LEGEND -->
+
+                <section
+                    class="panel"
+                    aria-labelledby="legend-heading"
+                >
+
+                    <h2 id="legend-heading">
+                        LEGEND
+                    </h2>
+
+                    <div class="legend">
+
+                        <div>
+                            <i
+                                class="dot"
+                                style="background:#73e4b4"
+                                aria-hidden="true"
+                            ></i>
+                            Agent
+                        </div>
+
+                        <div>
+                            <i
+                                class="dot"
+                                style="background:#ff6577"
+                                aria-hidden="true"
+                            ></i>
+                            Guard
+                        </div>
+
+                        <div>
+                            <i
+                                class="dot"
+                                style="background:#ffcf70"
+                                aria-hidden="true"
+                            ></i>
+                            Terminal
+                        </div>
+
+                        <div>
+                            <i
+                                class="dot"
+                                style="background:#a9b8c4"
+                                aria-hidden="true"
+                            ></i>
+                            Cover
+                        </div>
+
+                    </div>
+
+                    <p
+                        class="notice"
+                        id="status"
+                        role="status"
+                        aria-live="polite"
+                        aria-atomic="true"
+                    >
+                        Training room ready.
+                    </p>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- MISSION INTRODUCTION MODAL -->
+
+    <div
+        class="overlay"
+        id="overlay"
+    >
+
+        <section
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitle"
+            aria-describedby="modalText"
+        >
+
+            <div class="tag">
+                G0326 · STEALTH / MEDIUM
+            </div>
+
+            <h2 id="modalTitle">
+                SHADOW AGENT
+            </h2>
+
+            <p id="modalText">
+                Infiltrate the facility and access both secure terminals.
+                Avoid every red vision cone.
+
+                Level 1 is training, Level 2 adds moving blockers,
+                and Level 3 is the high-security final zone.
+            </p>
+
+            <button
+                id="modalButton"
+                type="button"
+            >
+                BEGIN TRAINING
+            </button>
+
+        </section>
+
+    </div>
+
+
+    <!-- BROWSER FALLBACK -->
+
+    <noscript>
+        <p>
+            Shadow Agent requires JavaScript to run.
+            Please enable JavaScript in your browser and reload the page.
+        </p>
+    </noscript>
+
+
+    <!-- GAME SCRIPT -->
+
+    <script src="script.js" defer></script>
+
+</body>
+
+</html>
