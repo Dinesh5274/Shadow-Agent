@@ -207,6 +207,19 @@
 
     function updateHud() {
         $('time').textContent = level === 1 ? '∞' : Math.ceil(timer) + 's';
+        // Mission countdown warning
+        const timeElement = $('time');
+
+        if (level >= 2 && timer <= 20) {
+            const warningPulse = 0.7 + Math.sin(elapsed * 8) * 0.3;
+
+            timeElement.style.color = '#ff5268';
+            timeElement.style.textShadow =
+                `0 0 ${8 + warningPulse * 12}px rgba(255, 82, 104, ${warningPulse})`;
+        } else {
+            timeElement.style.color = '';
+            timeElement.style.textShadow = '';
+        }
         $('score').textContent = String(score).padStart(4, '0');
         $('terminals').textContent = terminals.filter(t => t.done).length + ' / 2';
     }
