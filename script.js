@@ -45,6 +45,7 @@
     let last = 0;
     let elapsed = 0;
     let score = 0;
+    let highScore = Number(localStorage.getItem('shadowAgentHighScore')) || 0;
     let keys = {};
     let caughtFlash = 0;
     let collisionFlash = 0;
@@ -207,21 +208,19 @@
 
     function updateHud() {
         $('time').textContent = level === 1 ? '∞' : Math.ceil(timer) + 's';
-        // Mission countdown warning
-        const timeElement = $('time');
 
-        if (level >= 2 && timer <= 20) {
-            const warningPulse = 0.7 + Math.sin(elapsed * 8) * 0.3;
-
-            timeElement.style.color = '#ff5268';
-            timeElement.style.textShadow =
-                `0 0 ${8 + warningPulse * 12}px rgba(255, 82, 104, ${warningPulse})`;
-        } else {
-            timeElement.style.color = '';
-            timeElement.style.textShadow = '';
-        }
         $('score').textContent = String(score).padStart(4, '0');
-        $('terminals').textContent = terminals.filter(t => t.done).length + ' / 2';
+
+        // Update and save high score
+        if (score > highScore) {
+            highScore = score;
+            localStorage.setItem('shadowAgentHighScore', highScore);
+        }
+
+        $('highScore').textContent = String(highScore).padStart(4, '0');
+
+        $('terminals').textContent =
+            terminals.filter(t => t.done).length + ' / 2';
     }
 
     // ==========================================
@@ -583,6 +582,46 @@
 
         oscillator.start();
         oscillator.stop(audioContext.currentTime + 0.5);
+
+        oscillator.onended = () => audioContext.close();
+    }
+    function playTerminalSound() {
+        const audioContext = new (
+            window.AudioContext || window.webkitAudioContext
+        )();
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = 'sine';
+
+        oscillator.frequency.setValueAtTime(
+            520,
+            audioContext.currentTime
+        );
+
+        oscillator.frequency.exponentialRampToValueAtTime(
+            1040,
+            audioContext.currentTime + 0.25
+        );
+
+        gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.15,
+            audioContext.currentTime + 0.03
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            audioContext.currentTime + 0.35
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 0.35);
 
         oscillator.onended = () => audioContext.close();
     }
