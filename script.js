@@ -47,6 +47,7 @@
     let score = 0;
     let keys = {};
     let caughtFlash = 0;
+    let collisionFlash = 0;
 
     let terminals = [];
     let guards = [];
@@ -317,10 +318,14 @@
 
         if (!blocked(nx, player.y)) {
             player.x = nx;
+        } else if (dx !== 0) {
+            collisionFlash = 0.12;
         }
 
         if (!blocked(player.x, ny)) {
             player.y = ny;
+        } else if (dy !== 0) {
+            collisionFlash = 0.12;
         }
     }
 
@@ -399,6 +404,7 @@
         }
 
         caughtFlash = Math.max(0, caughtFlash - dt);
+        collisionFlash = Math.max(0, collisionFlash - dt);
 
         updateHud();
     }
@@ -994,6 +1000,28 @@
         ctx.stroke();
 
         ctx.restore();
+        // Collision feedback
+        if (collisionFlash > 0) {
+            ctx.save();
+
+            ctx.globalAlpha = collisionFlash / 0.12;
+            ctx.strokeStyle = '#ff6478';
+            ctx.lineWidth = 2;
+            ctx.shadowColor = '#ff405d';
+            ctx.shadowBlur = 14;
+
+            ctx.beginPath();
+            ctx.arc(
+                player.x,
+                player.y,
+                17 + (1 - collisionFlash / 0.12) * 8,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.stroke();
+            ctx.restore();
+        }
 
         // Particles
         particles.forEach(p => {
