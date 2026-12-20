@@ -439,7 +439,11 @@
                 vx: Math.cos(a) * v,
                 vy: Math.sin(a) * v,
                 life: 0.45 + Math.random() * 0.45,
-                max: 0.9
+                max: 0.9,
+                size: 1.5 + Math.random() * 2.5,
+                color: ['#9dffd4', '#71ffc0', '#d8fff0'][
+                    Math.floor(Math.random() * 3)
+                ]
             });
         }
 
@@ -995,22 +999,26 @@
         particles.forEach(p => {
             ctx.save();
 
-            ctx.globalAlpha = Math.max(
-                0,
-                p.life / (p.max || 0.9)
-            );
+            const lifeRatio = Math.max(0, p.life / p.max);
 
-            ctx.fillStyle = '#9dffd4';
-            ctx.shadowColor = '#75ffc2';
-            ctx.shadowBlur = 10;
+            ctx.globalAlpha = lifeRatio;
+            ctx.fillStyle = p.color;
+            ctx.shadowColor = p.color;
+            ctx.shadowBlur = 12;
 
             ctx.beginPath();
-            ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+            ctx.arc(
+                p.x,
+                p.y,
+                p.size * lifeRatio,
+                0,
+                Math.PI * 2
+            );
+
             ctx.fill();
 
             ctx.restore();
         });
-
         // Detection flash
         if (caughtFlash) {
             ctx.fillStyle = 'rgba(255,55,75,.22)';
