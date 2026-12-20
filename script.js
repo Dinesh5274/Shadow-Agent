@@ -814,6 +814,31 @@
 
             ctx.restore();
         }
+        // Guard proximity alert indicator
+        const playerDistance = Math.hypot(
+            player.x - g.x,
+            player.y - g.y
+        );
+
+        const alertDistance = Math.min(g.range * 0.55, 110);
+
+        if (playerDistance < alertDistance) {
+            const alertPulse = 0.7 + Math.sin(elapsed * 8) * 0.3;
+
+            ctx.save();
+
+            ctx.globalAlpha = alertPulse;
+            ctx.fillStyle = '#ff5268';
+            ctx.shadowColor = '#ff405d';
+            ctx.shadowBlur = 12;
+
+            ctx.font = 'bold 10px system-ui';
+            ctx.textAlign = 'center';
+
+            ctx.fillText('! ALERT !', g.x, g.y - 25);
+
+            ctx.restore();
+        }
         // Player ambient glow
         const auraPulse = 0.85 + Math.sin(elapsed * 3) * 0.15;
 
