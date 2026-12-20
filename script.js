@@ -738,16 +738,18 @@
 
         // Moving blockers
         blockers.forEach(b => {
+            const blockerPulse = 0.7 + Math.sin(elapsed * 4 + b.x) * 0.3;
             ctx.save();
 
-            ctx.shadowColor = '#b5d6df';
-            ctx.shadowBlur = 12;
+            ctx.shadowColor = '#75eaff';
+            ctx.shadowBlur = 10 + blockerPulse * 12;
             ctx.fillStyle = '#91aab3';
 
             ctx.fillRect(b.x, b.y, b.w, b.h);
 
             ctx.shadowBlur = 0;
-            ctx.strokeStyle = '#e0edf0';
+            ctx.strokeStyle = `rgba(160, 240, 255, ${blockerPulse})`;
+            ctx.lineWidth = 1.5;
 
             ctx.strokeRect(
                 b.x + 0.5,
