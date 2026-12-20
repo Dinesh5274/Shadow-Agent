@@ -761,6 +761,44 @@
 
             ctx.restore();
         }
+        // Player ambient glow
+        const auraPulse = 0.85 + Math.sin(elapsed * 3) * 0.15;
+
+        ctx.save();
+
+        ctx.globalCompositeOperation = 'lighter';
+
+        const playerAura = ctx.createRadialGradient(
+            player.x,
+            player.y,
+            3,
+            player.x,
+            player.y,
+            42
+        );
+
+        playerAura.addColorStop(
+            0,
+            `rgba(125, 240, 189, ${0.20 * auraPulse})`
+        );
+
+        playerAura.addColorStop(
+            0.45,
+            `rgba(125, 240, 189, ${0.09 * auraPulse})`
+        );
+
+        playerAura.addColorStop(
+            1,
+            'rgba(125, 240, 189, 0)'
+        );
+
+        ctx.fillStyle = playerAura;
+
+        ctx.beginPath();
+        ctx.arc(player.x, player.y, 42, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
 
         // Player character
         ctx.save();
