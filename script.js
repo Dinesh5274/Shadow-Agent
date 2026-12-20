@@ -559,12 +559,14 @@
 
         // Guard vision beams
         for (const g of guards) {
+            const beamPulse = 0.85 + Math.sin(elapsed * 3 + g.x) * 0.15;
+            const beamRange = g.range * beamPulse;
             const playerNear = Math.hypot(
                 player.x - g.x,
                 player.y - g.y
             ) < g.range;
 
-const warningPulse = 0.75 + Math.sin(elapsed * 8) * 0.25;
+            const warningPulse = 0.75 + Math.sin(elapsed * 8) * 0.25;
             ctx.save();
 
             ctx.shadowColor = 'rgba(255,75,99,.5)';
@@ -576,7 +578,7 @@ const warningPulse = 0.75 + Math.sin(elapsed * 8) * 0.25;
             ctx.arc(
                 g.x,
                 g.y,
-                g.range,
+                beamRange,
                 g.angle - CONFIG.guards.visionHalfAngle,
                 g.angle + CONFIG.guards.visionHalfAngle
             );
@@ -589,7 +591,7 @@ const warningPulse = 0.75 + Math.sin(elapsed * 8) * 0.25;
                 8,
                 g.x,
                 g.y,
-                g.range
+                beamRange
             );
 
            const warningAlpha = playerNear ? warningPulse : 1;
