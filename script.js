@@ -179,6 +179,7 @@
             () => {
                 $('overlay').classList.add('hidden');
                 running = true;
+                setMissionStatus('IN PROGRESS', '#73e4b4');
                 last = performance.now();
                 requestAnimationFrame(loop);
             }
@@ -229,6 +230,7 @@
         timer = n === 1 ? 0 : m.time;
         elapsed = 0;
         running = false;
+        setMissionStatus('READY', '#73e4b4');
         ended = false;
         paused = false;
         last = performance.now();
@@ -689,6 +691,7 @@
         paused = !paused;
 
         if (paused) {
+            setMissionStatus('PAUSED', '#ffcf70');
             $('status').textContent = 'MISSION PAUSED';
             showModal(
                 'MISSION PAUSED',
@@ -707,6 +710,10 @@
     function finish(win, msg) {
         running = false;
         ended = true;
+        setMissionStatus(
+            win ? 'COMPLETED' : 'MISSION FAILED',
+            win ? '#73e4b4' : '#ff5268'
+        );
 
         $('status').textContent = msg;
 
@@ -719,6 +726,16 @@
                 reset(1);
             }
         );
+    }
+    // Dynamic Mission Status
+    function setMissionStatus(status, color) {
+        $('missionStatusText').textContent = status;
+
+        const indicator = document.querySelector('.status-indicator');
+
+        indicator.style.background = color;
+        indicator.style.color = color;
+        indicator.style.boxShadow = `0 0 10px ${color}`;
     }
 
     function showModal(title, body, button, action) {

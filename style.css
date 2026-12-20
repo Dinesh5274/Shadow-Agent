@@ -678,3 +678,35 @@ button.secondary {
 .setting-item input[type="range"] {
     cursor: pointer;
 }
+/* Dynamic Mission Status */
+
+.mission-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 14px;
+    margin: 10px 0;
+    border: 1px solid rgba(113, 255, 192, 0.2);
+    border-radius: 8px;
+    background: rgba(113, 255, 192, 0.06);
+    color: #73e4b4;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.status-indicator {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #73e4b4;
+    box-shadow: 0 0 10px currentColor;
+    animation: statusPulse 1.5s infinite;
+}
+
+@keyframes statusPulse {
+    50% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+}
