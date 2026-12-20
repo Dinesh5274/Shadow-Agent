@@ -559,6 +559,12 @@
 
         // Guard vision beams
         for (const g of guards) {
+            const playerNear = Math.hypot(
+                player.x - g.x,
+                player.y - g.y
+            ) < g.range;
+
+const warningPulse = 0.75 + Math.sin(elapsed * 8) * 0.25;
             ctx.save();
 
             ctx.shadowColor = 'rgba(255,75,99,.5)';
@@ -586,8 +592,17 @@
                 g.range
             );
 
-            beam.addColorStop(0, 'rgba(255,82,104,.24)');
-            beam.addColorStop(1, 'rgba(255,82,104,.035)');
+           const warningAlpha = playerNear ? warningPulse : 1;
+
+            beam.addColorStop(
+                0,
+                `rgba(255,82,104,${0.24 * warningAlpha})`
+            );
+
+            beam.addColorStop(
+                1,
+                `rgba(255,82,104,${0.035 * warningAlpha})`
+            );
 
             ctx.fillStyle = beam;
             ctx.fill();
