@@ -333,14 +333,22 @@ button {
 }
 
 button:hover {
-    filter: brightness(1.2);
-    transform: translateY(-1px);
+    filter: brightness(1.25);
+    transform: translateY(-3px) scale(1.02);
 
-    box-shadow: 0 0 18px #65e9b633;
+    box-shadow:
+        0 7px 22px #0007,
+        0 0 20px #65e9b655,
+        inset 0 1px rgba(255, 255, 255, 0.15);
 }
 
 button:active {
-    transform: translateY(0) scale(0.98);
+    transform: translateY(0) scale(0.97);
+    filter: brightness(1.05);
+
+    box-shadow:
+        0 2px 8px #0006,
+        inset 0 2px 5px #0004;
 }
 
 button:focus-visible {
