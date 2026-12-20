@@ -159,7 +159,8 @@
         terminals = m.terms.map(([x, y]) => ({
             x,
             y,
-            done: false
+            done: false,
+            activation: 0
         }));
 
         walls = m.walls.map(a => ({
@@ -331,6 +332,11 @@
         if (!running) return;
 
         elapsed += dt;
+        terminals.forEach(t => {
+            if (t.done && t.activation < 1) {
+                t.activation = Math.min(1, t.activation + dt * 2);
+            }
+        });
 
         particles = particles.filter(p => p.life > 0);
 
@@ -417,6 +423,7 @@
         }
 
         t.done = true;
+        t.activation = 0;
 
         for (
             let i = 0;
@@ -645,6 +652,23 @@
             );
 
             ctx.stroke();
+            // Terminal activation progress ring
+            if (t.done) {
+                ctx.beginPath();
+                ctx.arc(
+                    0,
+                    0,
+                    25,
+                    -Math.PI / 2,
+                    -Math.PI / 2 + Math.PI * 2 * t.activation
+                );
+
+                ctx.strokeStyle = '#8affc6';
+                ctx.lineWidth = 3;
+                ctx.shadowColor = '#71ffc0';
+                ctx.shadowBlur = 12;
+                ctx.stroke();
+            }
 
             ctx.shadowBlur = 10;
             ctx.fillStyle = t.done ? '#23614d' : '#775321';
