@@ -430,6 +430,7 @@
         }
 
         t.done = true;
+        playTerminalSound();
         t.activation = 0;
 
         for (
@@ -500,6 +501,46 @@
     // ==========================================
 
     function playDetectionSound() {
+        function playTerminalSound() {
+            const audioContext = new (
+                window.AudioContext || window.webkitAudioContext
+            )();
+
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+
+            oscillator.type = 'sine';
+
+            oscillator.frequency.setValueAtTime(
+                520,
+                audioContext.currentTime
+            );
+
+            oscillator.frequency.exponentialRampToValueAtTime(
+                1040,
+                audioContext.currentTime + 0.25
+            );
+
+            gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.15,
+                audioContext.currentTime + 0.03
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.0001,
+                audioContext.currentTime + 0.35
+            );
+
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + 0.35);
+
+            oscillator.onended = () => audioContext.close();
+        }
         const audioContext = new (
             window.AudioContext || window.webkitAudioContext
         )();
@@ -851,32 +892,33 @@
             ctx.fillRect(2, -11, 3, 2);
 
             ctx.restore();
+            // Guard proximity alert indicator
+            const playerDistance = Math.hypot(
+                player.x - g.x,
+                player.y - g.y
+            );
+
+            const alertDistance = Math.min(g.range * 0.55, 110);
+            
+            if (playerDistance < alertDistance) {
+                const alertPulse = 0.7 + Math.sin(elapsed * 8) * 0.3;
+                
+                ctx.save();
+                
+                ctx.globalAlpha = alertPulse;
+                ctx.fillStyle = '#ff5268';
+                ctx.shadowColor = '#ff405d';
+                ctx.shadowBlur = 12;
+                
+                ctx.font = 'bold 10px system-ui';
+                ctx.textAlign = 'center';
+                
+                ctx.fillText('! ALERT !', g.x, g.y - 25);
+                
+                ctx.restore();
+            }
         }
-        // Guard proximity alert indicator
-        const playerDistance = Math.hypot(
-            player.x - g.x,
-            player.y - g.y
-        );
-
-        const alertDistance = Math.min(g.range * 0.55, 110);
-
-        if (playerDistance < alertDistance) {
-            const alertPulse = 0.7 + Math.sin(elapsed * 8) * 0.3;
-
-            ctx.save();
-
-            ctx.globalAlpha = alertPulse;
-            ctx.fillStyle = '#ff5268';
-            ctx.shadowColor = '#ff405d';
-            ctx.shadowBlur = 12;
-
-            ctx.font = 'bold 10px system-ui';
-            ctx.textAlign = 'center';
-
-            ctx.fillText('! ALERT !', g.x, g.y - 25);
-
-            ctx.restore();
-        }
+    
         // Player ambient glow
         const auraPulse = 0.85 + Math.sin(elapsed * 3) * 0.15;
 
