@@ -808,13 +808,15 @@
         const stride = player.walking
             ? Math.sin(player.walking) * 3.2
             : 0;
-
+        const bob = player.walking
+            ? Math.abs(Math.sin(player.walking * 2)) * 1.2
+            : 0;
         ctx.shadowColor = 'rgba(0,0,0,.8)';
         ctx.shadowBlur = 10;
         ctx.fillStyle = '#090d12';
 
         ctx.beginPath();
-        ctx.ellipse(0, 4, 9, 13, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 4 + bob, 9, 13, 0, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.shadowBlur = 0;
@@ -868,14 +870,19 @@
         ctx.strokeStyle = '#69727a';
         ctx.lineWidth = 1.2;
 
-        ctx.beginPath();
-        ctx.moveTo(-7, 1);
-        ctx.lineTo(-10, 7);
-        ctx.lineTo(-8, 10);
+        const armSwing = player.walking
+            ? Math.sin(player.walking) * 2.2
+            : 0;
 
-        ctx.moveTo(7, 1);
-        ctx.lineTo(10, 7);
-        ctx.lineTo(8, 10);
+        ctx.beginPath();
+
+        ctx.moveTo(-7, 1 + bob);
+        ctx.lineTo(-10 - armSwing, 7 + bob);
+        ctx.lineTo(-8 - armSwing, 10 + bob);
+
+        ctx.moveTo(7, 1 + bob);
+        ctx.lineTo(10 + armSwing, 7 + bob);
+        ctx.lineTo(8 + armSwing, 10 + bob);
 
         ctx.stroke();
 
