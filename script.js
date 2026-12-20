@@ -1366,3 +1366,29 @@
     draw();
 
 })();
+// Mobile touch controls
+document.querySelectorAll('.mobile-btn').forEach(button => {
+    const key = button.dataset.key;
+
+    button.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        keys[key] = true;
+
+        if (key === 'e') {
+            interact();
+            keys[key] = false;
+        }
+    });
+
+    button.addEventListener('pointerup', () => {
+        keys[key] = false;
+    });
+
+    button.addEventListener('pointerleave', () => {
+        keys[key] = false;
+    });
+
+    button.addEventListener('pointercancel', () => {
+        keys[key] = false;
+    });
+});
