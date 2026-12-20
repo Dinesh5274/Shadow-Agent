@@ -42,6 +42,7 @@
     let level = 1;
     let running = false;
     let ended = false;
+    let paused = false;
     let last = 0;
     let elapsed = 0;
     let score = 0;
@@ -179,6 +180,7 @@
         elapsed = 0;
         running = true;
         ended = false;
+        paused = false;
         last = performance.now();
 
         $('overlay').classList.add('hidden');
@@ -629,6 +631,26 @@
     // ==========================================
     // GAME END AND MODAL
     // ==========================================
+    function togglePause() {
+        if (!running || ended) return;
+
+        paused = !paused;
+
+        if (paused) {
+            $('status').textContent = 'MISSION PAUSED';
+            showModal(
+                'MISSION PAUSED',
+                'Your mission is temporarily suspended. Resume when ready.',
+                'RESUME MISSION',
+                () => togglePause()
+            );
+        } else {
+            $('overlay').classList.add('hidden');
+            $('status').textContent = 'Mission resumed.';
+            last = performance.now();
+            requestAnimationFrame(loop);
+        }
+    }
 
     function finish(win, msg) {
         running = false;
@@ -1233,6 +1255,7 @@
     // ==========================================
 
     function loop(now) {
+        if (paused) return;
         if (!running) {
             draw();
             return;
@@ -1268,6 +1291,10 @@
         }
 
         keys[k] = true;
+        if (k === 'p') {
+            togglePause();
+            return;
+        }
 
         if (k === 'e') {
             interact();
