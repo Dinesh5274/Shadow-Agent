@@ -67,29 +67,30 @@
                     aria-label="Mission statistics"
                 >
 
-                    <div class="stat">
-                        LEVEL
-                        <b id="level">01 / 03</b>
-                    </div>
+                 <div class="stat">
+                    LEVEL
+                    <b id="level">01 / 03</b>
+                </div>
 
-                    <div class="stat">
-                        TIME
-                        <b id="time">--</b>
-                    </div>
+                <div class="stat">
+                    TIME
+                    <b id="time">--</b>
+                </div>
 
-                    <div class="stat">
-                        SCORE
-                    <div class="stat">
-                        HIGH SCORE
-                        <b id="highScore">0000</b>
-                    </div>
-                        <b id="score">0000</b>
-                    </div>
+                <div class="stat">
+                    SCORE
+                    <b id="score">0000</b>
+                </div>
 
-                    <div class="stat">
-                        TERMINALS
-                        <b id="terminals">0 / 2</b>
-                    </div>
+                <div class="stat">
+                    HIGH SCORE
+                    <b id="highScore">0000</b>
+                </div>
+
+                <div class="stat">
+                    TERMINALS
+                    <b id="terminals">0 / 2</b>
+                </div>
 
                 </section>
 
@@ -148,7 +149,13 @@
                     >
                         RESTART
                     </button>
-
+                    <button
+                        id="settings"
+                        type="button"
+                        class="secondary"
+                    >
+                        SETTINGS ⚙
+                    </button>
                 </div>
 
             </section>
@@ -331,7 +338,52 @@
         </section>
 
     </div>
+    <!-- SETTINGS MODAL -->
+    <div class="overlay hidden" id="settingsOverlay">
+        <section
+            class="modal settings-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="settingsTitle"
+        >
+            <div class="tag">G0326 · CONFIGURATION</div>
 
+            <h2 id="settingsTitle">GAME SETTINGS</h2>
+
+            <div class="setting-item">
+                <label for="soundToggle">Sound Effects</label>
+                <input type="checkbox" id="soundToggle" checked>
+            </div>
+
+            <div class="setting-item">
+                <label for="difficulty">Difficulty</label>
+                <select id="difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <label for="speedControl">
+                    Movement Speed
+                    <span id="speedValue">190</span>
+                </label>
+                <input
+                    type="range"
+                    id="speedControl"
+                    min="120"
+                    max="280"
+                    value="190"
+                    step="10"
+                >
+            </div>
+
+            <button id="closeSettings" type="button">
+                SAVE & CLOSE
+            </button>
+        </section>
+    </div>
 
     <!-- BROWSER FALLBACK -->
 

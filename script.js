@@ -46,6 +46,14 @@
     let last = 0;
     let elapsed = 0;
     let score = 0;
+    // Game settings
+    let soundEnabled = localStorage.getItem('shadowAgentSound') !== 'false';
+
+    let difficulty =
+        localStorage.getItem('shadowAgentDifficulty') || 'normal';
+
+    let movementSpeed =
+        Number(localStorage.getItem('shadowAgentSpeed')) || 190;
     let highScore = Number(localStorage.getItem('shadowAgentHighScore')) || 0;
     let keys = {};
     let caughtFlash = 0;
@@ -185,7 +193,7 @@
             x: m.spawn[0],
             y: m.spawn[1],
             r: CONFIG.player.radius,
-            speed: CONFIG.player.speed,
+            speed: movementSpeed,
             facing: -Math.PI / 2,
             walking: 0
         };
@@ -207,6 +215,15 @@
         }));
 
         guards = m.guards.map(g => ({ ...g }));
+        const difficultyMultiplier = {
+            easy: 0.7,
+            normal: 1,
+            hard: 1.4
+        };
+
+        guards.forEach(g => {
+            g.speed *= difficultyMultiplier[difficulty] || 1;
+        });
         blockers = m.blockers.map(b => ({ ...b }));
 
         timer = n === 1 ? 0 : m.time;
@@ -548,7 +565,9 @@
     // ==========================================
 
     function playDetectionSound() {
+        if (!soundEnabled) return;
         function playTerminalSound() {
+            if (!soundEnabled) return;
             const audioContext = new (
                 window.AudioContext || window.webkitAudioContext
             )();
@@ -1358,37 +1377,73 @@
     };
 
     $('modalButton').onclick = () => reset(1);
+    
+    // Mobile touch controls
+    document.querySelectorAll('.mobile-btn').forEach(button => {
+        const key = button.dataset.key;
+    
+        button.addEventListener('pointerdown', e => {
+            e.preventDefault();
+            keys[key] = true;
+    
+            if (key === 'e') {
+                interact();
+                keys[key] = false;
+            }
+        });
+    
+        button.addEventListener('pointerup', () => {
+            keys[key] = false;
+        });
+    
+        button.addEventListener('pointerleave', () => {
+            keys[key] = false;
+        });
+    
+        button.addEventListener('pointercancel', () => {
+            keys[key] = false;
+        });
+    });
 
+    // ==========================================
+    // GAME SETTINGS
+    // ==========================================
+
+    $('settings').addEventListener('click', () => {
+        $('soundToggle').checked = soundEnabled;
+        $('difficulty').value = difficulty;
+        $('speedControl').value = movementSpeed;
+        $('speedValue').textContent = movementSpeed;
+
+        $('settingsOverlay').classList.remove('hidden');
+    });
+
+    $('soundToggle').addEventListener('change', e => {
+        soundEnabled = e.target.checked;
+        localStorage.setItem('shadowAgentSound', soundEnabled);
+    });
+
+    $('difficulty').addEventListener('change', e => {
+        difficulty = e.target.value;
+        localStorage.setItem('shadowAgentDifficulty', difficulty);
+    });
+
+    $('speedControl').addEventListener('input', e => {
+        movementSpeed = Number(e.target.value);
+
+        $('speedValue').textContent = movementSpeed;
+
+        player.speed = movementSpeed;
+
+        localStorage.setItem('shadowAgentSpeed', movementSpeed);
+    });
+
+    $('closeSettings').addEventListener('click', () => {
+        $('settingsOverlay').classList.add('hidden');
+    });
     // ==========================================
     // INITIAL RENDERING
     // ==========================================
 
     draw();
-
 })();
-// Mobile touch controls
-document.querySelectorAll('.mobile-btn').forEach(button => {
-    const key = button.dataset.key;
-
-    button.addEventListener('pointerdown', e => {
-        e.preventDefault();
-        keys[key] = true;
-
-        if (key === 'e') {
-            interact();
-            keys[key] = false;
-        }
-    });
-
-    button.addEventListener('pointerup', () => {
-        keys[key] = false;
-    });
-
-    button.addEventListener('pointerleave', () => {
-        keys[key] = false;
-    });
-
-    button.addEventListener('pointercancel', () => {
-        keys[key] = false;
-    });
-});

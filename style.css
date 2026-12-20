@@ -640,3 +640,41 @@ button.secondary {
         height: auto;
     }
 }
+/* Game Settings */
+
+.settings-modal {
+    max-width: 420px;
+    width: 90%;
+}
+
+.setting-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 22px 0;
+    text-align: left;
+}
+
+.setting-item label {
+    color: #d8e6eb;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.setting-item select,
+.setting-item input {
+    width: 100%;
+    accent-color: #71ffc0;
+}
+
+.setting-item select {
+    padding: 10px;
+    border: 1px solid #34515b;
+    border-radius: 8px;
+    background: #101d25;
+    color: white;
+}
+
+.setting-item input[type="range"] {
+    cursor: pointer;
+}
