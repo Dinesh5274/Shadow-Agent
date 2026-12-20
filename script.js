@@ -399,6 +399,7 @@
 
         if (guards.some(seenBy)) {
             caughtFlash = 0.25;
+            playDetectionSound();
             finish(false, 'DETECTED — a guard spotted you.');
             return;
         }
@@ -493,6 +494,43 @@
                 );
             }
         }
+    }
+    // ==========================================
+    // SOUND EFFECTS
+    // ==========================================
+
+    function playDetectionSound() {
+        const audioContext = new (
+            window.AudioContext || window.webkitAudioContext
+        )();
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = 'sawtooth';
+        oscillator.frequency.setValueAtTime(880, audioContext.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(
+            220,
+            audioContext.currentTime + 0.45
+        );
+
+        gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+            0.18,
+            audioContext.currentTime + 0.03
+        );
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            audioContext.currentTime + 0.5
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 0.5);
+
+        oscillator.onended = () => audioContext.close();
     }
 
     // ==========================================
