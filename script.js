@@ -143,6 +143,39 @@
     // ==========================================
     // RESET AND INITIALIZATION
     // ==========================================
+    function showMissionBriefing(n) {
+        const briefings = {
+            1: {
+                title: 'MISSION 01 — TRAINING',
+                description: 'Learn the basics of infiltration. Avoid guard detection and access both amber terminals.',
+                button: 'START TRAINING'
+            },
+            2: {
+                title: 'MISSION 02 — INFILTRATION',
+                description: 'Enter Facility B. Moving blockers and faster patrols make this mission more challenging. Time limit: 105 seconds.',
+                button: 'START INFILTRATION'
+            },
+            3: {
+                title: 'MISSION 03 — FINAL ZONE',
+                description: 'Face three guards, faster moving blockers and a 90-second countdown. Access both terminals and complete your extraction.',
+                button: 'START FINAL MISSION'
+            }
+        };
+
+        const briefing = briefings[n];
+
+        showModal(
+            briefing.title,
+            briefing.description,
+            briefing.button,
+            () => {
+                $('overlay').classList.add('hidden');
+                running = true;
+                last = performance.now();
+                requestAnimationFrame(loop);
+            }
+        );
+    }
 
     function reset(n = 1) {
         level = n;
@@ -178,7 +211,7 @@
 
         timer = n === 1 ? 0 : m.time;
         elapsed = 0;
-        running = true;
+        running = false;
         ended = false;
         paused = false;
         last = performance.now();
@@ -201,7 +234,7 @@
                     : 'Final zone active. 90-second limit. Three guards on patrol.';
 
         updateHud();
-        requestAnimationFrame(loop);
+        showMissionBriefing(n);
     }
 
     // ==========================================
